@@ -145,4 +145,3 @@ pytest -v
 
 ---
 
-es, explanations, and response drafting without raising unhandled exceptions or crashing the UI.

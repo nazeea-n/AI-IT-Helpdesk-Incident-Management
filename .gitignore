@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Database & trained models (regenerated on first run)
+*.db
+*.sqlite3
+data/*.pkl
+
+# Python cache & build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Output reports & temp files
+reports/*.pdf
+!reports/.gitkeep
+scratch/
+
+# IDE / OS settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

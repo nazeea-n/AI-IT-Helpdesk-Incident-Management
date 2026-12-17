@@ -145,27 +145,4 @@ pytest -v
 
 ---
 
-## 💼 Resume Bullet Points (TCS Portfolio Ready)
-
-1. **Engineered an Automated IT Incident Management System** in Python using Streamlit, SQLite, and Scikit-learn, automating category classification, priority scoring, and SLA tracking for 50+ enterprise IT ticket scenarios.
-2. **Implemented TF-IDF & Cosine Similarity NLP Engines** for incident deduplication and past resolution matching, reducing manual ticket triage time while achieving transparent ML metrics (Accuracy, Precision, Recall, F1).
-3. **Integrated Google Gemini Generative AI & ReportLab** to automate employee response drafting, technical troubleshooting checklists, and executive PDF reporting with fail-safe local fallback architectures.
-
----
-
-## 🎙️ B.Tech IT Interview Questions & Answers
-
-### Q1: How does the category classification model work in your project?
-> **Answer**: The classification pipeline uses `TfidfVectorizer` to convert ticket titles and descriptions into numerical n-gram term frequency-inverse document frequency feature vectors. A `LogisticRegression` classifier trained on enterprise ticket categories (`Network`, `Hardware`, `Software`, etc.) evaluates vector probabilities to predict the most likely category along with a confidence score.
-
-### Q2: Why did you choose a rule-based engine for priority detection instead of pure ML?
-> **Answer**: In IT Service Management (ITSM), priority assignment must be transparent, predictable, and explainable for SLA enforcement. Rule engines allow explicit keyword and impact matching (e.g., security breaches or production database outages trigger Critical priority instantly) with plain-English reasoning notes that support teams and auditors can easily trace.
-
-### Q3: How does your incident similarity engine detect duplicate tickets?
-> **Answer**: It calculates the Cosine Similarity between TF-IDF feature vectors of an incoming ticket against all historical resolved ticket descriptions in SQLite. Matches exceeding a configurable threshold (e.g., 70%) are retrieved, allowing support engineers to reuse existing troubleshooting steps.
-
-### Q4: How does the SLA tracking and escalation mechanism function?
-> **Answer**: Based on ticket priority, SLA target windows are assigned (Critical: 2h, High: 4h, Medium: 8h, Low: 24h). The `sla_manager` computes target deadlines relative to `created_at` timestamps and continuously evaluates remaining time. If an active ticket passes its deadline, its status updates to `Breached` and an escalation flag is automatically toggled in the SLA monitor.
-
-### Q5: How does the application handle Gemini API failures or missing API keys?
-> **Answer**: The application implements a graceful fallback architecture in `ai_service.py`. When `GEMINI_API_KEY` is not detected in `.env` or network limits occur, local NLP, template algorithms, and knowledge base lookups instantly handle ticket summaries, explanations, and response drafting without raising unhandled exceptions or crashing the UI.
+es, explanations, and response drafting without raising unhandled exceptions or crashing the UI.
